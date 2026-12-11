@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Two Little Stars – Aadhira & Aadhivik turn 5</title>
+<meta name="claude:search" content="An interactive midnight-sky birthday invitation for twins turning five. A WebGL particle number 5 and two glowing orbiting stars react to scroll, cursor and taps, with arch-shaped twin portraits, a constellation timeline, a boarding-pass style ticket for the party details, live countdown and WhatsApp RSVP. Dark navy with blush, sky blue and gold.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.10/babel.min.js"></script>
+<style>
+:root{--nv:#0E1130;--in:#1C2054;--gd:#FFD9A0;--bl:#F4B6C8;--sk:#9CC9FF;--cr:#FFF6E6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:70px;height:100%;background:var(--nv)}
+body{margin:0;color:var(--cr);font-family:'Manrope',sans-serif;overflow-x:hidden;background:radial-gradient(120% 70% at 75% 0,#2A2F7A 0,var(--nv) 60%) fixed}
+.f{font-family:'Instrument Serif',serif;font-weight:400}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,footer{position:relative;z-index:1}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}.rv.in{opacity:1;transform:none}
+.eyebrow{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;font-weight:800;color:var(--gd)}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:1rem 1.7rem;border-radius:999px;font-weight:800;color:var(--nv);background:var(--gd);box-shadow:0 0 0 0 rgba(255,217,160,.6);animation:pulse 2.8s infinite;transition:transform .2s}
+.btn:hover{transform:scale(1.04)}.btn.dk{background:var(--nv);color:var(--cr);animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 16px rgba(255,217,160,0)}100%{box-shadow:0 0 0 0 rgba(255,217,160,0)}}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sk);outline-offset:3px}
+.arch{border-radius:999px 999px 28px 28px;border:1px solid rgba(255,246,230,.35)}
+@keyframes spin{to{transform:rotate(360deg)}}.spin{animation:spin 40s linear infinite;transform-origin:50% 50%}
+@keyframes pop{from{opacity:0;transform:translateY(-.3em)}to{opacity:1;transform:none}}.pop{animation:pop .35s ease}
+.tk{background:var(--cr);color:var(--nv);border-radius:28px;
+-webkit-mask:radial-gradient(circle 16px at 0 calc(100% - 180px),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 16px at 100% calc(100% - 180px),#0000 98%,#000) right/51% 100% no-repeat;
+mask:radial-gradient(circle 16px at 0 calc(100% - 180px),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 16px at 100% calc(100% - 180px),#0000 98%,#000) right/51% 100% no-repeat}
+.line{stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 2.4s ease}.in .line{stroke-dashoffset:0}
+@media (prefers-reduced-motion:reduce){.spin,.pop,.btn{animation:none}.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.line{stroke-dashoffset:0;transition:none}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="root"></div>
+<script type="text/babel">
+const {useState,useEffect,useRef}=React;
+const WA='https://wa.me/918197008763?text='+encodeURIComponent("Hi! Thank you for inviting us. We would love to join Aadhira Sri and Aadhivik Krish’s 5th birthday celebration!");
+const MAP='https://maps.app.goo.gl/CngKGXQPdnHM1Md96';
+const TARGET=new Date(2026,11,18,0,0,0).getTime();
+
+function Reveal({children,className='',delay=0}){
+  const r=useRef();
+  useEffect(()=>{const el=r.current;if(!('IntersectionObserver' in window)){el.classList.add('in');return}
+    const o=new IntersectionObserver(([e])=>{if(e.isIntersecting){el.classList.add('in');o.disconnect()}},{threshold:.15});o.observe(el);return()=>o.disconnect()},[]);
+  return <div ref={r} className={'rv '+className} style={{transitionDelay:delay+'ms'}}>{children}</div>;
+}
+function Spark({s=20,c='#FFD9A0',className=''}){
+  return <svg aria-hidden="true" width={s} height={s} viewBox="0 0 24 24" className={className}><path d="M12 0C12 7 17 12 24 12 17 12 12 17 12 24 12 17 7 12 0 12 7 12 12 7 12 0Z" fill={c}/></svg>;
+}
+const ARR=<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>;
+
+function Stage(){
+  useEffect(()=>{
+    if(!window.THREE)return;const T=THREE;
+    let R;try{R=new T.WebGLRenderer({canvas:document.getElementById('gl'),alpha:true,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio||1,2))}catch(e){return}
+    const rm=matchMedia('(prefers-reduced-motion:reduce)').matches?0:1;
+    const C=new T.PerspectiveCamera(40,1,.1,60);C.position.z=10;const S=new T.Scene();
+    const dc=document.createElement('canvas');dc.width=dc.height=64;const dx=dc.getContext('2d'),gr=dx.createRadialGradient(32,32,0,32,32,32);
+    gr.addColorStop(0,'#fff');gr.addColorStop(.25,'rgba(255,255,255,.6)');gr.addColorStop(1,'rgba(255,255,255,0)');dx.fillStyle=gr;dx.fillRect(0,0,64,64);
+    const dot=new T.CanvasTexture(dc),add=T.AdditiveBlending;
+    const pts=(n,size,pos)=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));const col=new Float32Array(n*3);g.setAttribute('color',new T.BufferAttribute(col,3));
+      const p=new T.Points(g,new T.PointsMaterial({size,map:dot,vertexColors:true,transparent:true,depthWrite:false,blending:add,sizeAttenuation:true}));S.add(p);return{p,pos,col}};
+    const hex=h=>new T.Color(h);const pal=[hex('#F4B6C8'),hex('#FFD9A0'),hex('#9CC9FF')];
+    /* starfield */
+    const N0=650,bgp=new Float32Array(N0*3);for(let i=0;i<N0;i++){bgp[i*3]=(Math.random()-.5)*50;bgp[i*3+1]=(Math.random()-.5)*34;bgp[i*3+2]=-4-Math.random()*14}
+    const bg=pts(N0,.09,bgp);for(let i=0;i<N0;i++){const k=.35+Math.random()*.65;bg.col.set([k,k*.95,k*.85],i*3)}
+    /* sample the number 5 */
+    const sc=document.createElement('canvas');sc.width=170;sc.height=230;const sx=sc.getContext('2d');
+    sx.fillStyle='#fff';sx.font='bold 215px Georgia,serif';sx.textAlign='center';sx.fillText('5',85,190);
+    const id=sx.getImageData(0,0,170,230).data,home=[];
+    for(let y=0;y<230;y+=2)for(let x=0;x<170;x+=2)if(id[(y*170+x)*4+3]>128)home.push([(x-85)*.034,(115-y)*.034,(Math.random()-.5)*.5]);
+    const N=home.length,fp=new Float32Array(N*3),five=pts(N,.085,fp),scat=[],off=new Float32Array(N*2);
+    for(let i=0;i<N;i++){scat.push([(Math.random()-.5)*16,(Math.random()-.5)*11,-3+Math.random()*4]);five.col.set(pal[Math.floor(Math.random()*3)].toArray(),i*3)}
+    /* twin orbs */
+    const orb=(c)=>{const g=new T.Group(),a=new T.Sprite(new T.SpriteMaterial({map:dot,color:c,blending:add,transparent:true,depthWrite:false}));a.scale.set(2.6,2.6,1);
+      const b=new T.Sprite(new T.SpriteMaterial({map:dot,color:0xffffff,blending:add,transparent:true,depthWrite:false}));b.scale.set(.7,.7,1);g.add(a,b);S.add(g);return g};
+    const o1=orb(0xF4B6C8),o2=orb(0x9CC9FF);
+    /* wish sparkles */
+    const NS=140,sp=pts(NS,.13,new Float32Array(NS*3).fill(999)),sv=[],sl=new Float32Array(NS);let si=0;for(let i=0;i<NS;i++)sv.push([0,0]);
+    let W,H,U,mx=0,my=0,cx=0,cy=0,k=1;
+    const layout=()=>{W=innerWidth;H=innerHeight;U=2*10*Math.tan(20*Math.PI/180)/H;C.aspect=W/H;C.updateProjectionMatrix();R.setSize(W,H,false);
+      if(W>=900){k=1;cx=W*U*.2;cy=.2}else{k=.58;cx=0;cy=H*U*.2}};
+    layout();mx=W/2;my=H/2;
+    const down=e=>{if(e.target.closest&&e.target.closest('a,button'))return;const x=(e.clientX-W/2)*U,y=(H/2-e.clientY)*U;
+      for(let j=0;j<32;j++){const i=si++%NS,a=Math.random()*6.283,v=1+Math.random()*3.5;sp.pos.set([x,y,1],i*3);sv[i]=[Math.cos(a)*v,Math.sin(a)*v];sl[i]=1;sp.col.set(pal[j%3].toArray(),i*3)}};
+    const move=e=>{mx=e.clientX;my=e.clientY};
+    const ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+    let last=performance.now(),raf;
+    const frame=now=>{raf=requestAnimationFrame(frame);const dt=Math.min((now-last)/1000,.05),t=now/1000*rm;last=now;
+      const m=ss(.15,.85,scrollY/H),pxw=(mx-W/2)*U,pyw=(H/2-my)*U,P=five.pos;
+      for(let i=0;i<N;i++){const h=home[i],s=scat[i];
+        const tx=(h[0]*k+cx)*(1-m)+s[0]*m,ty=(h[1]*k+cy)*(1-m)+s[1]*m+scrollY*.0006*s[2],tz=h[2]*(1-m)+s[2]*m;
+        const dx=tx-pxw,dy=ty-pyw,d=Math.hypot(dx,dy)||1,f=d<1.4?(1.4-d)*1.1:0;
+        off[i*2]+=(dx/d*f-off[i*2])*.12;off[i*2+1]+=(dy/d*f-off[i*2+1])*.12;
+        P[i*3]=tx+off[i*2];P[i*3+1]=ty+off[i*2+1]+Math.sin(t*1.4+i)*.02;P[i*3+2]=tz}
+      five.p.geometry.attributes.position.needsUpdate=true;
+      const a=t*.7,r=2.9*k*(1-m)+.1,hx=W*U*.44;
+      o1.position.set((cx+Math.cos(a)*r*1.1)*(1-m)-hx*m,(cy+Math.sin(a)*r*.7)*(1-m)+Math.sin(t+1)*.5*m,Math.sin(a)*1.5);
+      o2.position.set((cx-Math.cos(a)*r*1.1)*(1-m)+hx*m,(cy-Math.sin(a)*r*.7)*(1-m)+Math.cos(t+2)*.5*m,-Math.sin(a)*1.5);
+      for(let i=0;i<NS;i++){if(sl[i]>0){sl[i]-=dt*.8;sv[i][1]-=3*dt;sp.pos[i*3]+=sv[i][0]*dt;sp.pos[i*3+1]+=sv[i][1]*dt;const q=Math.max(0,sl[i]);sp.col[i*3]*=.97;sp.col[i*3+1]*=.97;sp.col[i*3+2]*=.97;if(q===0)sp.pos[i*3]=999}}
+      sp.p.geometry.attributes.position.needsUpdate=true;sp.p.geometry.attributes.color.needsUpdate=true;
+      bg.p.rotation.z=scrollY*.00012+t*.004;bg.p.geometry.attributes.color.needsUpdate=true;
+      C.position.x+=((mx/W-.5)*.6-C.position.x)*.05;C.position.y+=((.5-my/H)*.4-C.position.y)*.05;C.lookAt(0,0,0);
+      R.render(S,C)};
+    five.p.geometry.attributes.color.needsUpdate=true;
+    raf=requestAnimationFrame(frame);
+    const tm=setTimeout(()=>{if(rm){const x=cx,y=cy;for(let j=0;j<40;j++){const i=si++%NS,a=Math.random()*6.283,v=1+Math.random()*3;sp.pos.set([x,y,1],i*3);sv[i]=[Math.cos(a)*v,Math.sin(a)*v];sl[i]=1;sp.col.set(pal[j%3].toArray(),i*3)}}},700);
+    const rl=()=>setTimeout(layout,150);
+    addEventListener('pointermove',move);addEventListener('pointerdown',down);addEventListener('resize',layout);addEventListener('load',rl);
+    return()=>{cancelAnimationFrame(raf);clearTimeout(tm);removeEventListener('pointermove',move);removeEventListener('pointerdown',down);removeEventListener('resize',layout);removeEventListener('load',rl)};
+  },[]);
+  return null;
+}
+
+function Nav(){
+  const [o,setO]=useState(false);
+  const L=[['Stars','#stars'],['Story','#story'],['Details','#details'],['Countdown','#countdown'],['RSVP','#rsvp']];
+  return <header className="fixed top-0 inset-x-0 z-50" style={{paddingTop:'env(safe-area-inset-top,0px)',background:'linear-gradient(#0E1130 40%,rgba(14,17,48,0))'}}>
+    <nav aria-label="Main" className="max-w-6xl mx-auto px-5 h-14 flex items-center justify-between">
+      <a href="#top" className="f text-2xl flex items-center gap-2"><Spark s={16}/>Two Little Stars</a>
+      <ul className="hidden md:flex gap-7 text-sm font-semibold">{L.map(([t,h])=><li key={h}><a className="opacity-80 hover:opacity-100" href={h}>{t}</a></li>)}</ul>
+      <button className="md:hidden p-2" aria-expanded={o} aria-label="Toggle menu" onClick={()=>setO(!o)}><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFF6E6" strokeWidth="2" strokeLinecap="round">{o?<path d="M5 5l14 14M19 5L5 19"/>:<path d="M4 8h16M4 16h16"/>}</svg></button>
+    </nav>
+    {o&&<ul className="md:hidden px-5 pb-5 grid" style={{background:'#0E1130'}}>{L.map(([t,h])=><li key={h}><a onClick={()=>setO(false)} className="block py-3 border-t border-white/15 f text-2xl" href={h}>{t}</a></li>)}</ul>}
+  </header>;
+}
+
+function Hero(){
+  return <section id="top" className="min-h-screen px-5 pt-24 pb-14 flex items-end md:items-center">
+    <div className="max-w-6xl mx-auto w-full"><div className="md:w-[56%]">
+      <p className="eyebrow">Two little stars · one big day</p>
+      <h1 className="f text-[3.1rem] sm:text-7xl lg:text-[5.6rem] leading-[.95] mt-3">Aadhira Sri <em style={{color:'var(--bl)'}}>&amp;</em> Aadhivik Krish</h1>
+      <p className="f italic text-4xl sm:text-5xl mt-4" style={{color:'var(--gd)'}}>Turning FIVE!</p>
+      <p className="mt-5 text-base sm:text-lg leading-relaxed max-w-lg opacity-90">Five years of giggles, little adventures and double the happiness. Come celebrate this special milestone with us!</p>
+      <p className="mt-5 eyebrow" style={{color:'var(--cr)'}}>Friday · 18 December 2026</p>
+      <div className="mt-7 flex flex-wrap items-center gap-5"><a href="#details" className="btn">You’re Invited {ARR}</a>
+      <span className="f italic text-xl opacity-70">Tap the sky to make a wish.</span></div>
+    </div></div>
+  </section>;
+}
+
+function Meet(){
+  const C=[{n:'M P Aadhira Sri',t:'Our little princess.',c:'#F4B6C8',l:'Star 01'},{n:'M P Aadhivik Krish',t:'Our little champ.',c:'#9CC9FF',l:'Star 02'}];
+  return <section id="stars" className="py-24 px-5"><div className="max-w-5xl mx-auto">
+    <Reveal><p className="eyebrow">Meet our birthday stars</p><h2 className="f text-5xl sm:text-6xl mt-2">Double the sparkle.</h2></Reveal>
+    <div className="grid md:grid-cols-2 gap-8 mt-12">
+      {C.map((c,i)=><Reveal key={c.n} delay={i*160}>
+        <article className="arch pt-14 pb-9 px-6 text-center" style={{background:`radial-gradient(circle at 50% 24%,${c.c}55,rgba(14,17,48,.7) 62%)`}}>
+          <div className="relative w-44 h-44 mx-auto flex items-center justify-center">
+            <svg className="spin absolute inset-0" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="none" stroke={c.c} strokeWidth=".6" strokeDasharray="1 3"/><circle cx="50" cy="2" r="2" fill={c.c}/><circle cx="50" cy="50" r="34" fill="none" stroke="#FFF6E6" strokeOpacity=".35" strokeWidth=".4"/></svg>
+            <div className="w-24 h-24 rounded-full flex items-center justify-center" style={{background:c.c,boxShadow:`0 0 60px ${c.c}`}}><Spark s={44} c="#0E1130"/></div>
+          </div>
+          <p className="eyebrow mt-8" style={{color:c.c}}>{c.l}</p>
+          <h3 className="f text-4xl mt-2">{c.n}</h3><p className="f italic text-2xl mt-1 opacity-80">{c.t}</p>
+        </article></Reveal>)}
+    </div></div></section>;
+}
+
+function Story(){
+  const Y=[['Year 1','First giggles'],['Year 2','Tiny footsteps'],['Year 3','Big words'],['Year 4','Colourful days'],['Year 5','High five!']];
+  const pts=[[100,150],[300,70],[500,140],[700,60],[900,120]];
+  return <section id="story" className="py-24 px-5"><div className="max-w-6xl mx-auto">
+    <Reveal><p className="eyebrow">Five years, one constellation</p><h2 className="f text-5xl sm:text-6xl mt-2 max-w-2xl">Little Moments, Big Memories.</h2></Reveal>
+    <Reveal className="hidden md:block mt-8"><svg viewBox="0 0 1000 200" className="w-full" aria-hidden="true">
+      <polyline className="line" points={pts.map(p=>p.join(',')).join(' ')} fill="none" stroke="#FFD9A0" strokeOpacity=".7" strokeWidth="1.5" strokeDasharray="4 8"/>
+      {pts.map((p,i)=><g key={i} transform={`translate(${p[0]-16} ${p[1]-16})`}><Spark s={32} c={['#F4B6C8','#9CC9FF','#FFD9A0','#F4B6C8','#9CC9FF'][i]}/></g>)}</svg></Reveal>
+    <ol className="grid md:grid-cols-5 gap-6 mt-8">
+      {Y.map((y,i)=><li key={y[0]} className="border-l md:border-l-0 md:border-t border-white/25 pl-5 md:pl-0 md:pt-5"><Reveal delay={i*100}>
+        <Spark s={14} className="md:hidden -ml-[27px] mb-2"/><p className="eyebrow">{y[0]}</p><p className="f text-3xl mt-1">{y[1]}</p></Reveal></li>)}
+    </ol></div></section>;
+}
+
+function Row({l,children}){return <div><p className="text-[.68rem] font-extrabold tracking-[.28em] opacity-60">{l}</p><div className="f text-2xl sm:text-3xl leading-tight mt-1">{children}</div></div>}
+function Details(){
+  return <section id="details" className="py-24 px-5"><div className="max-w-3xl mx-auto">
+    <Reveal className="text-center"><p className="eyebrow">Your boarding pass</p><h2 className="f text-5xl sm:text-6xl mt-2">Let’s Make Memories Together!</h2></Reveal>
+    <Reveal className="mt-12" delay={120}>
+      <div className="tk"><div className="p-7 sm:p-10 grid sm:grid-cols-2 gap-x-8 gap-y-7">
+        <div className="sm:col-span-2 flex items-center justify-between"><span className="f italic text-xl">Admit all — family &amp; friends</span><span className="f text-5xl" style={{color:'#c76f8a'}}>5</span></div>
+        <Row l="DATE">Friday,<br/>18 December 2026</Row><Row l="CELEBRATION">5th Birthday Party</Row>
+        <div className="sm:col-span-2"><Row l="VENUE">204, 10th A Main Road, Annaiah Reddy Layout, Opposite to Desi Masala, Kalyan Nagar</Row></div></div>
+        <div className="h-[180px] px-7 sm:px-10 flex flex-wrap items-center justify-between gap-4" style={{borderTop:'2px dashed rgba(14,17,48,.35)'}}>
+          <Row l="CONTACT"><a href="tel:+918197008763">8197008763</a></Row>
+          <a className="btn dk" href={MAP} target="_blank" rel="noopener noreferrer">Get Directions
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></a></div></div>
+    </Reveal></div></section>;
+}
+
+function Num({v,l,last}){
+  return <div className={'text-center px-2 sm:px-8 '+(last?'':'border-r border-white/25')}>
+    <div className="f text-5xl sm:text-8xl tabular-nums leading-none overflow-hidden"><span key={v} className="pop inline-block">{String(v).padStart(2,'0')}</span></div>
+    <p className="eyebrow mt-3" style={{color:'var(--cr)',opacity:.7,letterSpacing:'.2em'}}>{l}</p></div>;
+}
+function Countdown(){
+  const calc=()=>{const d=Math.max(0,TARGET-Date.now());return{d:Math.floor(d/864e5),h:Math.floor(d/36e5)%24,m:Math.floor(d/6e4)%60,s:Math.floor(d/1e3)%60,z:d===0}};
+  const [t,setT]=useState(calc);
+  useEffect(()=>{const i=setInterval(()=>{const n=calc();setT(n);if(n.z)clearInterval(i)},1000);return()=>clearInterval(i)},[]);
+  return <section id="countdown" className="py-24 px-3 text-center"><Reveal>
+    <p className="eyebrow">Lift-off in</p>
+    <div className="flex justify-center mt-8" role="timer" aria-live="off"><Num v={t.d} l="Days"/><Num v={t.h} l="Hours"/><Num v={t.m} l="Min"/><Num v={t.s} l="Sec" last/></div>
+    {t.z&&<p className="f italic text-3xl mt-8" style={{color:'var(--gd)'}}>It’s party time! Happy 5th birthday!</p>}</Reveal></section>;
+}
+
+function RSVP(){
+  return <section id="rsvp" className="py-28 px-5 text-center"><Reveal className="max-w-2xl mx-auto">
+    <Spark s={34} className="mx-auto mb-6" c="#F4B6C8"/>
+    <h2 className="f text-5xl sm:text-6xl leading-[1.02]">We Can’t Wait to Celebrate With You!</h2>
+    <p className="mt-5 text-lg opacity-85">Your presence will make our celebration even more special.</p>
+    <a className="btn mt-9" href={WA} target="_blank" rel="noopener noreferrer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 21l1.6-4.8A8.5 8.5 0 1112 20.5a8.5 8.5 0 01-4-1z"/></svg>RSVP on WhatsApp</a></Reveal></section>;
+}
+function Footer(){
+  return <footer className="px-5 pt-12 pb-14 text-center border-t border-white/15" style={{background:'rgba(14,17,48,.85)'}}>
+    <div className="flex justify-center items-center gap-4"><Spark s={14}/><span className="f text-7xl" style={{color:'var(--gd)'}}>5</span><Spark s={14} c="#9CC9FF"/></div>
+    <p className="f italic text-3xl mt-3">With Love &amp; Lots of Birthday Wishes</p>
+    <p className="eyebrow mt-3" style={{color:'var(--cr)'}}>Aadhira Sri &amp; Aadhivik Krish</p></footer>;
+}
+function App(){return <><Stage/><Nav/><main><Hero/><Meet/><Story/><Details/><Countdown/><RSVP/></main><Footer/></>}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
